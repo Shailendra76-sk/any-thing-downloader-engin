@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <meta name="description" content="Save public videos and media links with Any Thing Downloader.">
+  <title>Any Thing Downloader</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">↓</span><span>Any Thing <b>Downloader</b></span></a>
+    <span class="top-note">Free • Simple • Fast</span>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> YOUR ALL-IN-ONE MEDIA SAVER</div>
+      <h1>Save what you<br><span>love.</span></h1>
+      <p class="intro">Paste a public media link and let’s get it ready to download.</p>
+      <section class="download-card" aria-label="Downloader">
+        <label for="url">Paste your video or media link</label>
+        <div class="url-row">
+          <input id="url" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="url">
+          <button id="paste" class="paste-btn" type="button" title="Paste from clipboard">Paste</button>
+        </div>
+        <div class="options">
+          <div><label for="quality">Video quality</label><select id="quality"><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option><option value="max">Best available</option></select></div>
+          <div><label for="mode">Download type</label><select id="mode"><option value="auto">Video + audio</option><option value="audio">Audio only</option><option value="mute">Video only</option></select></div>
+        </div>
+        <button id="download" class="download-btn" type="button"><span>↓</span> Get download</button>
+        <p class="hint">Works with supported public links. You may choose a file after processing.</p>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+        <div id="results" class="results"></div>
+      </section>
+      <div class="platforms"><span>YouTube</span><span>Instagram</span><span>Facebook</span><span>TikTok</span><span>Reddit</span><span>+ more</span></div>
+    </section>
+    <section class="features">
+      <article><div class="feature-icon">↗</div><h2>One simple link</h2><p>Copy a public post or video URL and paste it above.</p></article>
+      <article><div class="feature-icon">⚡</div><h2>Easy choices</h2><p>Select video quality or audio-only mode before processing.</p></article>
+      <article><div class="feature-icon">◇</div><h2>Privacy minded</h2><p>We don’t ask you to sign in or store your download history.</p></article>
+    </section>
+    <p class="legal">Only download content you own or have permission to save. Respect creators’ rights and each platform’s terms. Availability depends on the source platform and public access.</p>
+  </main>
+  <footer>© <span id="year"></span> Any Thing Downloader</footer>
+  <script src="./app.js"></script>
+</body>
+</html>
