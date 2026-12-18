@@ -18,20 +18,24 @@ const findFile = (file) => {
 const root = findFile('.git');
 const pack = findFile('package.json');
 
-const readGit = (filename) => {
+const readGit = async (filename) => {
     if (!root) {
-        throw 'no git repository root found';
+        return undefined;
     }
 
-    return readFile(join(root, filename), 'utf8');
+    try {
+        return await readFile(join(root, filename), 'utf8');
+    } catch {
+        return undefined;
+    }
 }
 
 export const getCommit = async () => {
-    return (await readGit('.git/logs/HEAD'))
-            ?.split('\n')
-            ?.filter(String)
-            ?.pop()
-            ?.split(' ')[1];
+    const log = await readGit('.git/logs/HEAD');
+    return process.env.RENDER_GIT_COMMIT
+        || process.env.GIT_COMMIT
+        || log?.split('\n')?.filter(String)?.pop()?.split(' ')[1]
+        || 'unknown';
 }
 
 export const getBranch = async () => {
@@ -43,16 +47,17 @@ export const getBranch = async () => {
         return process.env.WORKERS_CI_BRANCH;
     }
 
-    return (await readGit('.git/HEAD'))
-            ?.replace(/^ref: refs\/heads\//, '')
-            ?.trim();
+    const head = await readGit('.git/HEAD');
+    return process.env.RENDER_GIT_BRANCH
+        || process.env.GIT_BRANCH
+        || head?.replace(/^ref: refs\\/heads\\//, '')?.trim()
+        || 'main';
 }
 
 export const getRemote = async () => {
-    let remote = (await readGit('.git/config'))
-                    ?.split('\n')
-                    ?.find(line => line.includes('url = '))
-                    ?.split('url = ')[1];
+    const config = await readGit('.git/config');
+    let remote = process.env.GIT_REMOTE
+        || config?.split('\n')?.find(line => line.includes('url = '))?.split('url = ')[1];
 
     if (remote?.startsWith('git@')) {
         remote = remote.split(':')[1];
@@ -60,13 +65,8 @@ export const getRemote = async () => {
         remote = new URL(remote).pathname.substring(1);
     }
 
-    remote = remote?.replace(/\.git$/, '');
-
-    if (!remote) {
-        throw 'could not parse remote';
-    }
-
-    return remote;
+    remote = remote?.replace(/\\.git$/, '');
+    return remote || 'unknown';
 }
 
 export const getVersion = async () => {
