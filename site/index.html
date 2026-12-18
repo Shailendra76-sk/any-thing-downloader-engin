@@ -17,28 +17,30 @@
     <section class="hero">
       <div class="eyebrow"><span class="pulse"></span> YOUR ALL-IN-ONE MEDIA SAVER</div>
       <h1>Save what you<br><span>love.</span></h1>
-      <p class="intro">Paste a public media link and let’s get it ready to download.</p>
+      <p class="intro">Paste one link or a small batch. We’ll prepare them one by one.</p>
       <section class="download-card" aria-label="Downloader">
-        <label for="url">Paste your video or media link</label>
-        <div class="url-row">
-          <input id="url" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="url">
-          <button id="paste" class="paste-btn" type="button" title="Paste from clipboard">Paste</button>
+        <label for="url">Paste links — one link per line (up to 5 at a time)</label>
+        <textarea id="url" rows="4" inputmode="url" placeholder="https://www.youtube.com/watch?v=...&#10;https://www.instagram.com/reel/..."></textarea>
+        <div class="input-tools">
+          <button id="paste" class="paste-btn" type="button">Paste clipboard</button>
+          <button id="clear" class="paste-btn" type="button">Clear</button>
+          <span id="link-count" class="link-count">0 / 5 links</span>
         </div>
         <div class="options">
           <div><label for="quality">Video quality</label><select id="quality"><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option><option value="max">Best available</option></select></div>
           <div><label for="mode">Download type</label><select id="mode"><option value="auto">Video + audio</option><option value="audio">Audio only</option><option value="mute">Video only</option></select></div>
         </div>
-        <button id="download" class="download-btn" type="button"><span>↓</span> Get download</button>
-        <p class="hint">Works with supported public links. You may choose a file after processing.</p>
+        <button id="download" class="download-btn" type="button"><span>↓</span> Get downloads</button>
+        <p class="hint">Links are processed one at a time to reduce load on the free server.</p>
         <div id="status" class="status" role="status" aria-live="polite"></div>
         <div id="results" class="results"></div>
       </section>
       <div class="platforms"><span>YouTube</span><span>Instagram</span><span>Facebook</span><span>TikTok</span><span>Reddit</span><span>+ more</span></div>
     </section>
     <section class="features">
-      <article><div class="feature-icon">↗</div><h2>One simple link</h2><p>Copy a public post or video URL and paste it above.</p></article>
+      <article><div class="feature-icon">↗</div><h2>Batch links</h2><p>Prepare up to five public links in one go, one by one.</p></article>
       <article><div class="feature-icon">⚡</div><h2>Easy choices</h2><p>Select video quality or audio-only mode before processing.</p></article>
-      <article><div class="feature-icon">◇</div><h2>Privacy minded</h2><p>We don’t ask you to sign in or store your download history.</p></article>
+      <article><div class="feature-icon">◇</div><h2>No account needed</h2><p>No sign-in or download-history account is required.</p></article>
     </section>
     <p class="legal">Only download content you own or have permission to save. Respect creators’ rights and each platform’s terms. Availability depends on the source platform and public access.</p>
   </main>
