@@ -69,7 +69,8 @@ function addZipButton() {
       setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
       showStatus("ZIP is ready. Your browser should start downloading it.", "ok");
     } catch (error) {
-      showStatus((error.message || "Could not create ZIP.") + " Individual downloads remain available below.", "error");
+      const reason = error instanceof TypeError ? "The source host blocked browser access to the file (CORS). Use the individual download links instead." : (error.message || "Could not create ZIP.");
+      showStatus(reason + " Individual downloads remain available below.", "error");
     } finally {
       zipButton.disabled = false;
     }
