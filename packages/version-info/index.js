@@ -50,7 +50,7 @@ export const getBranch = async () => {
     const head = await readGit('.git/HEAD');
     return process.env.RENDER_GIT_BRANCH
         || process.env.GIT_BRANCH
-        || head?.replace(/^ref: refs\\/heads\\//, '')?.trim()
+        || head?.replace(/^ref: refs\/heads\//, '')?.trim()
         || 'main';
 }
 
@@ -65,7 +65,7 @@ export const getRemote = async () => {
         remote = new URL(remote).pathname.substring(1);
     }
 
-    remote = remote?.replace(/\\.git$/, '');
+    remote = remote?.replace(/\.git$/, '');
     return remote || 'unknown';
 }
 
