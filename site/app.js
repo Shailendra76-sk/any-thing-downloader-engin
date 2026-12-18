@@ -2,6 +2,7 @@ const API = "https://any-thing-downloader-engin.onrender.com";
 const $ = (id) => document.getElementById(id);
 const input = $("url"), statusBox = $("status"), results = $("results"), button = $("download");
 const MAX_LINKS = 5;
+const downloadItems = [];
 $("year").textContent = new Date().getFullYear();
 
 function showStatus(message, kind = "") {
@@ -17,6 +18,8 @@ function updateCount() {
   $("link-count").classList.toggle("over-limit", count > MAX_LINKS);
 }
 function addDownload(url, label, filename) {
+  const absoluteUrl = new URL(url, API).href;
+  downloadItems.push({ url: absoluteUrl, filename: safeFilename(filename || label) });
   const a = document.createElement("a");
   a.className = "result-link";
   a.href = url;
@@ -26,6 +29,54 @@ function addDownload(url, label, filename) {
   if (filename) a.setAttribute("download", filename);
   results.appendChild(a);
 }
+function safeFilename(name) {
+  return String(name || "download").replace(/[\\/:*?"<>|\x00-\x1f]/g, "_").slice(0, 120) || "download";
+}
+
+function addZipButton() {
+  const zipButton = document.createElement("button");
+  zipButton.type = "button";
+  zipButton.className = "download-btn zip-btn";
+  zipButton.textContent = "↓ Download all as ZIP (" + downloadItems.length + " files)";
+  zipButton.addEventListener("click", async () => {
+    if (!window.JSZip) {
+      showStatus("ZIP library did not load. Individual downloads are still available; refresh and try again.", "error");
+      return;
+    }
+    zipButton.disabled = true;
+    showStatus("Creating ZIP in your browser… Please keep this page open.");
+    try {
+      const zip = new JSZip();
+      let totalBytes = 0;
+      for (let i = 0; i < downloadItems.length; i++) {
+        showStatus("Adding file " + (i + 1) + " of " + downloadItems.length + " to ZIP…");
+        const response = await fetch(downloadItems[i].url);
+        if (!response.ok) throw new Error("A file could not be fetched for ZIP. Use its individual download link instead.");
+        const blob = await response.blob();
+        totalBytes += blob.size;
+        if (totalBytes > 150 * 1024 * 1024) throw new Error("ZIP is over the 150 MB safety limit. Please download the files individually.");
+        zip.file(downloadItems[i].filename, blob);
+      }
+      showStatus("Compressing " + downloadItems.length + " files…");
+      const archive = await zip.generateAsync({ type: "blob", compression: "STORE" });
+      const objectUrl = URL.createObjectURL(archive);
+      const link = document.createElement("a");
+      link.href = objectUrl;
+      link.download = "any-thing-downloader-" + new Date().toISOString().slice(0, 10) + ".zip";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+      showStatus("ZIP is ready. Your browser should start downloading it.", "ok");
+    } catch (error) {
+      showStatus((error.message || "Could not create ZIP.") + " Individual downloads remain available below.", "error");
+    } finally {
+      zipButton.disabled = false;
+    }
+  });
+  results.appendChild(zipButton);
+}
+
 function addHeading(text) {
   const heading = document.createElement("div");
   heading.className = "result-heading";
@@ -60,7 +111,7 @@ async function processOne(url, index, total) {
   if (data.status === "tunnel" || data.status === "redirect") {
     addDownload(data.url, "Download " + (data.filename || "file"), data.filename);
   } else if (data.status === "picker" && Array.isArray(data.picker)) {
-    data.picker.forEach((item, n) => addDownload(item.url, "Download item " + (n + 1) + " · " + (item.type || "media")));
+    data.picker.forEach((item, n) => addDownload(item.url, "Download item " + (n + 1) + " · " + (item.type || "media"), item.filename || ("media-" + (n + 1))));
     if (data.audio) addDownload(data.audio, "Download post audio", data.audioFilename);
   } else if (data.status === "local-processing") {
     throw new Error("This media needs a conversion feature not enabled in this version.");
@@ -89,6 +140,7 @@ input.addEventListener("input", updateCount);
 button.addEventListener("click", async () => {
   const links = getLinks();
   results.replaceChildren();
+  downloadItems.length = 0;
   if (!links.length) { showStatus("Please paste at least one link.", "error"); input.focus(); return; }
   if (links.length > MAX_LINKS) {
     showStatus("Please use no more than " + MAX_LINKS + " links per batch.", "error");
@@ -118,7 +170,8 @@ button.addEventListener("click", async () => {
         results.appendChild(message);
       }
     }
-    showStatus("Finished: " + success + " ready, " + failed + " failed. Tap each download link below.", failed ? "" : "ok");
+    showStatus("Finished: " + success + " ready, " + failed + " failed. Use individual links or create one ZIP file.", failed ? "" : "ok");
+    if (downloadItems.length > 0) addZipButton();
   } finally {
     button.disabled = false;
     $("paste").disabled = false;
