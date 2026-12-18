@@ -9,7 +9,7 @@ function showStatus(message, kind = "") {
   statusBox.className = "status show " + kind;
 }
 function getLinks() {
-  return [...new Set(input.value.split(/\\s+/).map(x => x.trim()).filter(Boolean))];
+  return [...new Set(input.value.split(/\s+/).map(x => x.trim()).filter(Boolean))];
 }
 function updateCount() {
   const count = getLinks().length;
@@ -71,7 +71,7 @@ async function processOne(url, index, total) {
 $("paste").addEventListener("click", async () => {
   try {
     const clip = await navigator.clipboard.readText();
-    input.value = input.value.trim() ? input.value.trimEnd() + "\\n" + clip : clip;
+    input.value = input.value.trim() ? input.value.trimEnd() + \n + clip : clip;
     updateCount();
     input.focus();
   } catch {
