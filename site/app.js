@@ -71,7 +71,7 @@ async function processOne(url, index, total) {
 $("paste").addEventListener("click", async () => {
   try {
     const clip = await navigator.clipboard.readText();
-    input.value = input.value.trim() ? input.value.trimEnd() + \n + clip : clip;
+    input.value = input.value.trim() ? input.value.trimEnd() + "\n" + clip : clip;
     updateCount();
     input.focus();
   } catch {
