@@ -22,7 +22,6 @@ WORKDIR /app
 RUN apk add --no-cache \
       python3 \
       py3-pip \
-      py3-virtualenv \
       xvfb \
       nss \
       freetype \
