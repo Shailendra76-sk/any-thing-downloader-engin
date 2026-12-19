@@ -171,8 +171,14 @@ button.addEventListener("click", async () => {
         results.appendChild(message);
       }
     }
-    showStatus("Finished: " + success + " ready, " + failed + " failed. Use individual links or create one ZIP file.", failed ? "" : "ok");
-    if (downloadItems.length > 0) addZipButton();
+    if (downloadItems.length === 1) {
+      showStatus("Your video is ready. Tap the individual Download link below — no ZIP needed.", failed ? "" : "ok");
+    } else if (downloadItems.length > 1) {
+      showStatus("Finished: " + success + " link(s) ready, " + failed + " failed. Download files separately or choose ZIP.", failed ? "" : "ok");
+      addZipButton();
+    } else {
+      showStatus("Finished: " + success + " ready, " + failed + " failed.", failed ? "" : "error");
+    }
   } finally {
     button.disabled = false;
     $("paste").disabled = false;
