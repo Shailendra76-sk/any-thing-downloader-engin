@@ -64,7 +64,7 @@ this document is not final and will expand over time. feel free to improve it!
 | name                             | value example            |
 |:---------------------------------|:-------------------------|
 | CUSTOM_INNERTUBE_CLIENT          | `IOS`                    |
-| YOUTUBE_SESSION_SERVER           | `http://localhost:8080/` |
+| YOUTUBE_SESSION_SERVER           | `http://localhost:8080/` |\n| YOUTUBE_SESSION_FORCE            | `0`                      |
 | YOUTUBE_SESSION_INNERTUBE_CLIENT | `WEB_EMBEDDED`           |
 | YOUTUBE_ALLOW_BETTER_AUDIO       | `1`                      |
 | ENABLE_DEPRECATED_YOUTUBE_HLS    | `key`                    |
@@ -271,6 +271,11 @@ the value is a URL.
 innertube client that's compatible with botguard's (web) `poToken` and `visitor_data`.
 
 the value is a string.
+
+### YOUTUBE_SESSION_FORCE
+when set to `1`, cobalt uses the configured YouTube session server for normal non-HLS YouTube downloads too, not only the existing high-resolution cases. this requires a working `YOUTUBE_SESSION_SERVER`. leave unset or set to `0` to keep the default behavior.
+
+the value is a number, either `0` or `1`.
 
 ### YOUTUBE_PLAYER_ID
 a comma-separated-list of player IDs to use for youtube fetching.
