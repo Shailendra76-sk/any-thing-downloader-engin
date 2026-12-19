@@ -37,7 +37,7 @@ const updateSession = (newSession) => {
 
 const loadSession = async () => {
     const sessionServerUrl = new URL(env.ytSessionServer);
-    sessionServerUrl.pathname = "/get_pot";
+    sessionServerUrl.pathname = "/token";
 
     const newSession = await fetch(
         sessionServerUrl,
