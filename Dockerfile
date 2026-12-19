@@ -40,6 +40,10 @@ COPY start.sh /app/start.sh
 
 ENV YOUTUBE_SESSION_SERVER=http://127.0.0.1:8080
 ENV YOUTUBE_SESSION_FORCE=1
+# Enable YouTube HLS to reduce partial downloads on long videos.
+ENV ENABLE_DEPRECATED_YOUTUBE_HLS=always
+# Allow videos up to 12 hours; actual download still depends on YouTube access and host limits.
+ENV DURATION_LIMIT=43200
 ENV DISPLAY=:99
 ENV CHROME_BIN=/usr/bin/chromium-browser
 
