@@ -205,10 +205,10 @@ export default async function (o) {
     // iOS client doesn't have adaptive formats of resolution >1080p,
     // so we use the WEB_EMBEDDED client instead for those cases
     let useSession =
-        env.ytSessionServer && (
-            (
-                !useHLS
-                && innertubeClient === "IOS"
+        env.ytSessionServer && !useHLS && (
+            env.ytSessionForce
+            || (
+                innertubeClient === "IOS"
                 && (
                     (quality > 1080 && o.codec !== "h264")
                     || (quality > 1080 && o.codec !== "vp9")
